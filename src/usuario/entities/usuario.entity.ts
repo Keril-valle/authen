@@ -1,4 +1,5 @@
 
+import { Role } from 'src/auth/decorator/Roles';
 import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
 
 @Entity()
@@ -12,10 +13,12 @@ export class Usuario {
     @Column({ unique: true })
     email: string;
 
-    @Column()
+    @Column({ select: false })
     password: string;
-
-    @Column({ default: 'user' })
+    //cuidado con eso por la base de datos como estoy usando sqlite no me deja poner un enum
+    //cuando nos cambiemos a postgresql si nos va a dejar poner un enum
+    //@Column({ type: 'enum', default: Role.USER, enum: Role })
+    @Column({ default: Role.USER })
     role: string;
 }
 

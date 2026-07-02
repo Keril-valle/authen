@@ -27,6 +27,18 @@ export class UsuarioService {
   findOneByEmail(email: string) {
     return this.usuarioRepository.findOneBy({ email });
   }
+  findByEmailWithPassword(email: string) {
+    return this.usuarioRepository.findOne({
+      where: { email },
+      select: {
+        id: true,
+        nombre: true,
+        email: true,
+        password: true,
+        role: true
+      }
+    });
+  }
 
   update(id: number, updateUsuarioDto: UpdateUsuarioDto) {
     return `This action updates a #${id} usuario`;

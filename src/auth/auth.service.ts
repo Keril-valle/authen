@@ -16,7 +16,7 @@ export class AuthService {
     
 
     async login(loginDto:loginDTO) {
-      const user = await this.usuarioService.findOneByEmail(loginDto.email);
+      const user = await this.usuarioService.findByEmailWithPassword(loginDto.email);
       if (!user) {
         throw new UnauthorizedException("Email o contraseña incorrecta");
       }
